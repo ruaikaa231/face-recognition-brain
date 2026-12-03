@@ -5,7 +5,7 @@ import FaceRecognition from './components/FaceRecognition/FaceRecognition';
 import Logo from './components/Logo/Logo';
 import ImageLinkForm from './components/ImageLinkForm/ImageLinkForm';
 import Rank from './components/Rank/Rank';
-import './App.css'
+import './App.css';
 
 class App extends Component {
   // creating a state
@@ -15,6 +15,8 @@ class App extends Component {
     this.state = {
       // user input
       input: '',
+      imageUrl: '',
+      boxes: [],
     }
   }
 
@@ -55,11 +57,12 @@ class App extends Component {
 
   onInputChange = (event) => {
     // to get the event value, include .target.value
-    console.log(event.target.value);
+    this.setState({input: event.target.value});
   }
 
   onButtonSubmit = () => {
-    console.log('click')
+    // console.log('clock it')
+    this.setState({imageUrl: this.state.input})
     const sendImageToHuggingFaceWithFetch = async (imageUrl) => {
       const response = await fetch(imageUrl);
       const imageBlob = await response.blob();
@@ -80,10 +83,9 @@ class App extends Component {
       console.log(result) // try to experiment and see what the image detects!
       this.displayFaceBox(this.calculateFaceLocation(result))
     };
-    
     sendImageToHuggingFaceWithFetch(this.state.input)
   }
-
+  
   render() {
     return (
       <div className="App">

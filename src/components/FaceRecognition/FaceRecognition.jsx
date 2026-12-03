@@ -2,12 +2,25 @@ import React from 'react';
 
 // created arrow function that provides the text for
 // the sign out feature; it accepts no parameters
-const FaceRecognition = () => {
+const FaceRecognition = ({ imageUrl, boxes}) => {
     return (
-        <div className='center'>
-            <img src="https://media.wired.com/photos/59268df37034dc5f91bebd7f/master/pass/MorphoButterfly-184705561.jpg" alt="butterfly" />
+        <div className='center ma'>
+            <div className='absolute mt2'>
+                <img id="inputimage" src={imageUrl || null} width="500px" height="auto" alt="image" />
+                { // NEW: Loop through the array of boxes (NEW HuggingFace API)
+                    boxes.map((box, i) => {
+                        return (
+                        <div 
+                            key={i} 
+                            className='bounding-box' 
+                            style={{top: box.topRow, right: box.rightCol, bottom: box.bottomRow, left: box.leftCol}}>
+                        </div>
+                        );
+                    })
+                }
+            </div>
         </div>
-    )
-}
+    );
+};
 
 export default FaceRecognition;
