@@ -1,6 +1,7 @@
 import React,  { Component } from 'react';
 import ParticlesBg from 'particles-bg'
 import Navigation from './components/Navigation/Navigation';
+import FaceRecognition from './components/FaceRecognition/FaceRecognition';
 import Logo from './components/Logo/Logo';
 import ImageLinkForm from './components/ImageLinkForm/ImageLinkForm';
 import Rank from './components/Rank/Rank';
@@ -57,7 +58,7 @@ class App extends Component {
     console.log(event.target.value);
   }
 
-  onButtonSumbit = () => {
+  onButtonSubmit = () => {
     console.log('click')
     const sendImageToHuggingFaceWithFetch = async (imageUrl) => {
       const response = await fetch(imageUrl);
@@ -68,7 +69,7 @@ class App extends Component {
         {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${"YOUR_API_KEY"}`,
+            Authorization: `Bearer ${""}`,
             "Content-Type": contentType,
           },
           body: imageBlob,
@@ -95,8 +96,8 @@ class App extends Component {
         that is apart of the App.jsx file */}
         <ImageLinkForm 
           onInputChange={this.onInputChange}
-          onButtonSumbit={this.onButtonSumbit} />
-        {/* <FaceRecognition /> */}
+          onButtonSubmit={this.onButtonSubmit} />
+        <FaceRecognition />
       </div>
 
     )
