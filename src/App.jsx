@@ -60,9 +60,13 @@ class App extends Component {
     this.setState({input: event.target.value});
   }
 
+  displayFaceBox = (boxes) => {
+    this.setState({boxes: boxes});
+  }
+
   onButtonSubmit = () => {
     // console.log('clock it')
-    this.setState({imageUrl: this.state.input})
+    this.setState({imageUrl: this.state.input});
     const sendImageToHuggingFaceWithFetch = async (imageUrl) => {
       const response = await fetch(imageUrl);
       const imageBlob = await response.blob();
@@ -72,7 +76,7 @@ class App extends Component {
         {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${""}`,
+            Authorization: `Bearer ${"YOUR_API_KEY"}`,
             "Content-Type": contentType,
           },
           body: imageBlob,
@@ -82,7 +86,7 @@ class App extends Component {
       const result = await apiResponse.json();
       console.log(result) // try to experiment and see what the image detects!
       this.displayFaceBox(this.calculateFaceLocation(result))
-    };
+    }; 
     sendImageToHuggingFaceWithFetch(this.state.input)
   }
   
@@ -99,7 +103,7 @@ class App extends Component {
         <ImageLinkForm 
           onInputChange={this.onInputChange}
           onButtonSubmit={this.onButtonSubmit} />
-        <FaceRecognition />
+        <FaceRecognition imageUrl={this.state.imageUrl}/>
       </div>
 
     )
