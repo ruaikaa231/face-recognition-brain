@@ -1,6 +1,6 @@
-# React + Vite
+# Face Recognition Brain
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+NOTE: the code here was copied from the ZTM complete web development course and google gemini edits
 
 Currently, two official plugins are available:
 
