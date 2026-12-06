@@ -6,7 +6,10 @@ import Logo from './components/Logo/Logo';
 import ImageLinkForm from './components/ImageLinkForm/ImageLinkForm';
 import Rank from './components/Rank/Rank';
 import './App.css';
-
+// 
+import { pipeline, env } from '@huggingface/transformers';
+env.allowLocalModels = false;
+// 
 class App extends Component {
   // creating a state
   constructor() {
@@ -68,24 +71,31 @@ class App extends Component {
     // console.log('clock it')
     this.setState({imageUrl: this.state.input});
     const sendImageToHuggingFaceWithFetch = async (imageUrl) => {
-      const response = await fetch(imageUrl);
-      const imageBlob = await response.blob();
-      const contentType = response.headers.get("content-type");
+      // const response = await fetch(imageUrl);
+      // const imageBlob = await response.blob();
+      // const contentType = response.headers.get("content-type");
 
-      const apiResponse = await fetch("https://router.huggingface.co/hf-inference/models/facebook/detr-resnet-50",
-        {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${"YOUR_API_KEY"}`,
-            "Content-Type": contentType,
-          },
-          body: imageBlob,
-        },
-      );
+      // const apiResponse = await fetch("https://router.huggingface.co/hf-inference/models/facebook/detr-resnet-50",
+      //   {
+      //     method: "POST",
+      //     headers: {
+      //       Authorization: `Bearer ${""}`,
+      //       "Content-Type": contentType,
+      //     },
+      //     body: imageBlob,
+      //   },
+      // );
+      if (!this.detector) {
+      this.detector = await pipeline('object-detection', 'Xenova/detr-resnet-50');
+      }
 
-      const result = await apiResponse.json();
-      console.log(result) // try to experiment and see what the image detects!
-      this.displayFaceBox(this.calculateFaceLocation(result))
+      const result = await this.detector(imageUrl);
+      console.log(result);
+      this.displayFaceBox(this.calculateFaceLocation(result));
+
+      // const result = await apiResponse.json();
+      // console.log(result) // try to experiment and see what the image detects!
+      // this.displayFaceBox(this.calculateFaceLocation(result))
     }; 
     sendImageToHuggingFaceWithFetch(this.state.input)
   }
