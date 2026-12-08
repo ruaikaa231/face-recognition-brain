@@ -1,4 +1,5 @@
 import React from 'react';
+import './FaceRecognition.css'
 
 // created arrow function that provides the text for
 // the sign out feature; it accepts no parameters
