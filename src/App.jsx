@@ -3,6 +3,8 @@ import ParticlesBg from 'particles-bg'
 import Navigation from './components/Navigation/Navigation';
 import FaceRecognition from './components/FaceRecognition/FaceRecognition';
 import Logo from './components/Logo/Logo';
+import Signin from './components/Signin/Signin';
+import Register from './components/Register/Register';
 import ImageLinkForm from './components/ImageLinkForm/ImageLinkForm';
 import Rank from './components/Rank/Rank';
 import './App.css';
@@ -20,6 +22,8 @@ class App extends Component {
       input: '',
       imageUrl: '',
       boxes: [],
+      route: 'signin',
+      isSignedIn: false,
     }
   }
 
@@ -100,20 +104,43 @@ class App extends Component {
     sendImageToHuggingFaceWithFetch(this.state.input)
   }
   
+  onRouteChange = (route) => {
+    if (route === 'signout') {
+      this.setState({isSignedIn: false})
+    } else if (route === 'home') {
+      this.setState({isSignedIn: true})
+    }
+    this.setState({route: route});
+  }
+
   render() {
+    // destructuring so that we don't have to write this.state
+    const { isSignedIn, imageUrl, route, box } = this.state;
     return (
       <div className="App">
         <ParticlesBg type="square" bg={true} />       
         {/* 4 Components */}
-        <Navigation />
-        <Logo />
-        <Rank />
-        {/* we need to say this.onInputChange since oIC is a function
-        that is apart of the App.jsx file */}
-        <ImageLinkForm 
-          onInputChange={this.onInputChange}
-          onButtonSubmit={this.onButtonSubmit} />
-        <FaceRecognition imageUrl={this.state.imageUrl} boxes={this.state.boxes}/>
+          <Navigation isSignedIn={isSignedIn} onRouteChange={this.onRouteChange} />
+        {/* in order to include if statements, we need the brackets to make it JS */}
+        {route === 'home'
+            ? <div>
+                <Logo />
+                <Rank />
+                {/* we need to say this.onInputChange since oIC is a function
+                that is apart of the App.jsx file */}
+                <ImageLinkForm 
+                  onInputChange={this.onInputChange}
+                  onButtonSubmit={this.onButtonSubmit} />
+                <FaceRecognition imageUrl={imageUrl} boxes={boxes}/>
+              </div>
+            
+            // need to wrap it because we're returning many things
+            : (
+                route === 'signin'
+                ? <Signin onRouteChange={this.onRouteChange} />
+                : <Register onRouteChange={this.onRouteChange} />
+            )
+        }
       </div>
 
     )
