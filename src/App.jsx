@@ -115,7 +115,7 @@ class App extends Component {
 
   render() {
     // destructuring so that we don't have to write this.state
-    const { isSignedIn, imageUrl, route, box } = this.state;
+    const { isSignedIn, imageUrl, route, boxes } = this.state;
     return (
       <div className="App">
         <ParticlesBg type="square" bg={true} />       
