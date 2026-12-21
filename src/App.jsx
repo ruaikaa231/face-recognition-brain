@@ -62,6 +62,8 @@ class App extends Component {
     return boundingBoxes;
   }
 
+
+
   onInputChange = (event) => {
     // to get the event value, include .target.value
     this.setState({input: event.target.value});
