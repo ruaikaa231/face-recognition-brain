@@ -24,8 +24,24 @@ class App extends Component {
       boxes: [],
       route: 'signin',
       isSignedIn: false,
+      user: {
+        id: '',
+        name: '',
+        email: '',
+        entries: 0,
+        joined: ''
+      }
     }
   }
+
+  loadUser = (data) =>
+    this.setState({user: {
+      id: data.id,
+      name: data.name,
+      email: data.email,
+      entries: data.entries,
+      joined: data.joined
+    }})
 
   // Convert HuggingFace API data to mimic Clarifai API data
   createClarifaiBoundingBox = (pixelBox, imageWidth, imageHeight) => {
@@ -140,7 +156,9 @@ class App extends Component {
             : (
                 route === 'signin'
                 ? <Signin onRouteChange={this.onRouteChange} />
-                : <Register onRouteChange={this.onRouteChange} />
+                : <Register 
+                    onRouteChange={this.onRouteChange}
+                    loadUser={this.loadUser} />
             )
         }
       </div>
