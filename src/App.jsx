@@ -112,7 +112,20 @@ class App extends Component {
       }
 
       const result = await this.detector(imageUrl);
-      console.log(result);
+      // console.log(result);
+      if (result) {
+        fetch('http://localhost:3000/image', {
+            method: 'put',
+            headers: {'Content-type': 'application/json'},
+            body: JSON.stringify({
+                id: this.state.user.id
+            })
+        })
+          .then(response => response.json())
+          .then(count => {
+            this.setState(Object.assign(this.state.user, { entries: count }))
+          })
+      }
       this.displayFaceBox(this.calculateFaceLocation(result));
 
       // const result = await apiResponse.json();
@@ -143,7 +156,7 @@ class App extends Component {
         {route === 'home'
             ? <div>
                 <Logo />
-                <Rank />
+                <Rank name={this.state.user.name} entries={this.state.user.entries}  />
                 {/* we need to say this.onInputChange since oIC is a function
                 that is apart of the App.jsx file */}
                 <ImageLinkForm 
@@ -155,7 +168,9 @@ class App extends Component {
             // need to wrap it because we're returning many things
             : (
                 route === 'signin'
-                ? <Signin onRouteChange={this.onRouteChange} />
+                ? <Signin 
+                    loadUser={this.loadUser}
+                    onRouteChange={this.onRouteChange} />
                 : <Register 
                     onRouteChange={this.onRouteChange}
                     loadUser={this.loadUser} />
